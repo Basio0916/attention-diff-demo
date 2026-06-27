@@ -1,14 +1,24 @@
 import { Plans } from "../domain.js";
 
-export function shouldApplyVolumeDiscount(account) {
-  if (account.plan === Plans.ENTERPRISE) {
-    return true;
+const DISCOUNT_RULES = [
+  {
+    key: "enterprise",
+    appliesTo: (account) => account.plan === Plans.ENTERPRISE,
+    rate: 0.15
+  },
+  {
+    key: "large-team",
+    appliesTo: (account) => account.seatCount >= 50,
+    rate: 0.15
   }
+];
 
-  return account.seatCount >= 50;
+export function shouldApplyVolumeDiscount(account) {
+  return DISCOUNT_RULES.some((rule) => rule.appliesTo(account));
 }
 
 export function discountRateFor(account) {
-  return shouldApplyVolumeDiscount(account) ? 0.15 : 0;
-}
+  const rule = DISCOUNT_RULES.find((discountRule) => discountRule.appliesTo(account));
 
+  return rule ? rule.rate : 0;
+}
