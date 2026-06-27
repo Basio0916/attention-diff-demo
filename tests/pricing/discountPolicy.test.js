@@ -18,7 +18,7 @@ test("applies volume discount to trial accounts", () => {
 });
 
 test("applies volume discount to large non-enterprise accounts", () => {
-  const account = { plan: Plans.PRO, isTrial: false, seatCount: 60 };
+  const account = { plan: Plans.PRO, isTrial: false, seatCount: 42 };
 
   assert.equal(shouldApplyVolumeDiscount(account), true);
   assert.equal(discountRateFor(account), 0.2);

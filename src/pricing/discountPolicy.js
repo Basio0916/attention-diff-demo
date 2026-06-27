@@ -6,7 +6,7 @@ export function shouldApplyVolumeDiscount(account) {
     return true;
   }
 
-  return account.seatCount >= 50;
+  return account.seatCount >= 40;
 }
 
 export function discountRateFor(account) {
