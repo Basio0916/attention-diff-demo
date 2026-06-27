@@ -17,10 +17,30 @@ test("applies volume discount to large non-enterprise accounts", () => {
   assert.equal(discountRateFor(account), 0.15);
 });
 
+test("applies volume discount to education accounts", () => {
+  const account = { plan: Plans.PRO, isTrial: false, seatCount: 8, segment: "education" };
+
+  assert.equal(shouldApplyVolumeDiscount(account), true);
+  assert.equal(discountRateFor(account), 0.15);
+});
+
+test("applies volume discount to nonprofit accounts", () => {
+  const account = { plan: Plans.PRO, isTrial: false, seatCount: 8, segment: "nonprofit" };
+
+  assert.equal(shouldApplyVolumeDiscount(account), true);
+  assert.equal(discountRateFor(account), 0.15);
+});
+
+test("applies promotional discount to trial accounts", () => {
+  const account = { plan: Plans.PRO, isTrial: true, seatCount: 8 };
+
+  assert.equal(shouldApplyVolumeDiscount(account), true);
+  assert.equal(discountRateFor(account), 0.25);
+});
+
 test("does not apply volume discount to small pro accounts", () => {
   const account = { plan: Plans.PRO, isTrial: false, seatCount: 8 };
 
   assert.equal(shouldApplyVolumeDiscount(account), false);
   assert.equal(discountRateFor(account), 0);
 });
-
