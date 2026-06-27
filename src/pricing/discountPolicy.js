@@ -1,7 +1,8 @@
 import { Plans } from "../domain.js";
+import { clampRate } from "../utils/rates.js";
 
 export function shouldApplyVolumeDiscount(account) {
-  if (account.plan === Plans.ENTERPRISE) {
+  if (account.plan === Plans.ENTERPRISE || account.isTrial) {
     return true;
   }
 
@@ -9,6 +10,5 @@ export function shouldApplyVolumeDiscount(account) {
 }
 
 export function discountRateFor(account) {
-  return shouldApplyVolumeDiscount(account) ? 0.15 : 0;
+  return shouldApplyVolumeDiscount(account) ? clampRate(0.2) : 0;
 }
-

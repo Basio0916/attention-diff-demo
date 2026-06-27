@@ -7,14 +7,21 @@ test("applies volume discount to enterprise accounts", () => {
   const account = { plan: Plans.ENTERPRISE, isTrial: false, seatCount: 12 };
 
   assert.equal(shouldApplyVolumeDiscount(account), true);
-  assert.equal(discountRateFor(account), 0.15);
+  assert.equal(discountRateFor(account), 0.2);
+});
+
+test("applies volume discount to trial accounts", () => {
+  const account = { plan: Plans.PRO, isTrial: true, seatCount: 3 };
+
+  assert.equal(shouldApplyVolumeDiscount(account), true);
+  assert.equal(discountRateFor(account), 0.2);
 });
 
 test("applies volume discount to large non-enterprise accounts", () => {
   const account = { plan: Plans.PRO, isTrial: false, seatCount: 60 };
 
   assert.equal(shouldApplyVolumeDiscount(account), true);
-  assert.equal(discountRateFor(account), 0.15);
+  assert.equal(discountRateFor(account), 0.2);
 });
 
 test("does not apply volume discount to small pro accounts", () => {
@@ -23,4 +30,3 @@ test("does not apply volume discount to small pro accounts", () => {
   assert.equal(shouldApplyVolumeDiscount(account), false);
   assert.equal(discountRateFor(account), 0);
 });
-
