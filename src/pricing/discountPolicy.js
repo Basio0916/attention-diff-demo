@@ -10,6 +10,26 @@ const DISCOUNT_RULES = [
     key: "large-team",
     appliesTo: (account) => account.seatCount >= 50,
     rate: 0.15
+  },
+  {
+    key: "education",
+    appliesTo: (account) => account.segment === "education",
+    rate: 0.15
+  },
+  {
+    key: "nonprofit",
+    appliesTo: (account) => account.segment === "nonprofit",
+    rate: 0.15
+  },
+  {
+    key: "startup",
+    appliesTo: (account) => account.segment === "startup",
+    rate: 0.15
+  },
+  {
+    key: "trial-expansion",
+    appliesTo: (account) => account.isTrial,
+    rate: 0.25
   }
 ];
 
