@@ -7,7 +7,8 @@ export const Plans = {
 export const Roles = {
   OWNER: "owner",
   ADMIN: "admin",
+  ANALYST: "analyst",
+  SUPPORT: "support",
   MEMBER: "member",
   VIEWER: "viewer"
 };
-
